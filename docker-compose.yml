@@ -1,0 +1,40 @@
+services:
+  remindmetodo:
+    image: ${DOCKER_REGISTRY-}remindmetodo
+    build:
+      context: .
+      dockerfile: RemindMeTodo/Dockerfile
+    depends_on:
+      - mariadb
+    ports:
+      - "8080:8080"  # Expose for Swagger access
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Access host services
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+    networks:
+      - remindme-network
+
+  mariadb:
+    image: mariadb:latest
+    container_name: remindmetodo-mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: remindmetodo
+      MYSQL_USER: remindmeuser
+      MYSQL_PASSWORD: remindmepassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - remindme-network
+
+networks:
+  remindme-network:
+    driver: bridge
+
+volumes:
+  mariadb_data:

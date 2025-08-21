@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RemindMeTodoMCP": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
